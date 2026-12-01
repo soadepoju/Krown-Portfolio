@@ -6,7 +6,9 @@ Static site: HTML, CSS and vanilla JavaScript. No build step, no paid services.
 - `YOUR-DOMAIN.netlify.app` in `index.html`, `projects/*.html`, `sitemap.xml`, `robots.txt`
 - `hello@example.com` in `index.html` (link, form action)
 - Social links (`LinkedIn`, `Instagram`, `X`) and the Instagram post link in the Writing section
-- Anything in `[square brackets]`: About, Experience, Testimonials and every case study
+- Anything in `[square brackets]`: About, Experience and Testimonials on the homepage
+- Case study screens: save images as WebP in `assets/images/<project>/` (for example `assets/images/candydaddy/inventory.webp`). Until then the pages show labelled placeholders.
+- Projects marked "Coming soon" on the homepage (ProjectBist, UMECarts, Adekem Finance) have no page yet
 - Portrait and project visuals: save as WebP or AVIF, add `width`, `height`, `alt` and `loading="lazy"`
 
 ## 2. Store the code on GitHub
