@@ -166,8 +166,8 @@ p { max-width: 62ch; }
 
 /* ---------- Experience / testimonials ---------- */
 .timeline { margin-top: var(--s5); border-top: 1px solid var(--rule); }
-.timeline li { display: grid; gap: .25rem var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
-@media (min-width: 48rem) { .timeline li { grid-template-columns: 3fr 5fr 6fr; } }
+.timeline > li { display: grid; gap: .25rem var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+@media (min-width: 48rem) { .timeline > li { grid-template-columns: 3fr 5fr 6fr; } }
 .timeline h3 { font-size: 2rem; }
 .quotes { margin-top: var(--s5); display: grid; gap: var(--s5); }
 @media (min-width: 56rem) { .quotes { grid-template-columns: 1fr 1fr; } }
@@ -276,3 +276,13 @@ th { font-weight: 500; color: var(--muted); font-size: .9rem; }
 .row.soon { opacity: .6; }
 .row.soon:hover h3 { transform: none; color: inherit; }
 .case-sec > *, .tbl, .stack { min-width: 0; }
+.timeline > li > div h3 { margin-bottom: .25rem; }
+.timeline .bul { font-size: 1rem; color: var(--muted); }
+@media (min-width: 48rem) { .timeline > li { grid-template-columns: 2fr 4fr 6fr; } }
+.edu { display: grid; gap: var(--s4); margin-top: var(--s5); }
+@media (min-width: 48rem) { .edu { grid-template-columns: 1fr 1fr; } }
+.edu h3 { font-size: 1.75rem; margin-bottom: var(--s1); }
+.site-footer .wrap > p:nth-child(2) { margin-inline: auto 0; }
+.big-mail { font-family: var(--sans); font-size: clamp(1.25rem, .9rem + 1.6vw, 2rem); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.invert input, .invert textarea { border-bottom-color: var(--inv-fg); }
+.invert input:focus, .invert textarea:focus { border-color: var(--accent); }
