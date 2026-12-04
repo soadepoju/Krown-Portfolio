@@ -42,3 +42,15 @@ Once the repository is connected, pushing a commit to the production branch trig
 - Tab through the page with the keyboard; test the theme toggle and mobile menu.
 - Open every project link.
 - Run Lighthouse in Chrome DevTools.
+
+
+## Project gallery images
+Each case study now has a responsive Gallery carousel immediately before “What I’d carry forward”. The carousel supports automatic playback, pause/play, previous/next controls, dot navigation, horizontal touch swiping/scrolling and keyboard arrow keys. It pauses while hovered, focused or outside the viewport, and respects reduced-motion preferences.
+
+### Image naming and location
+Add gallery images directly to the matching folder under `assets/images/`. Use this pattern and continue numbering for as many images as you need: `PROJECTSLUG-gallery-01.webp`, `PROJECTSLUG-gallery-02.webp`, and so on. The project folders are `adekem-finance`, `assistask`, `candydaddy`, `instascript`, `projectbist`, and `taxbuddy`. For example: `assets/images/assistask/assistask-gallery-01.webp`.
+
+**No HTML edits or image sending are required.** The build script automatically scans all six folders, finds every correctly named gallery image (WebP, PNG, JPG/JPEG or AVIF), sorts them by number and generates `assets/images/gallery-manifest.json`. Vercel runs this script automatically on each deployment through `vercel.json`. For a local preview, run `npm run build` from the `site` folder before opening the site with Live Server. In Vercel, the project Root Directory should point to `site` (if your repository keeps the website inside that folder); the configured build command then runs automatically on every deployment. Add the new image files to GitHub and push; Vercel will rebuild the manifest and the carousel will display all images found. Keep numbering sequential and use two-digit numbers (`01`, `02`, ...).
+
+### Recommended image dimensions
+Use landscape images at **1920 × 1200 px (16:10)** for consistent display across desktop and mobile. A minimum of **1600 × 1000 px** is acceptable. Keep important UI and text away from the outer 5% edges. Use WebP where possible; aim for roughly 300–700 KB per image without visible artefacts. For very wide desktop website screenshots, 1920 × 1080 px (16:9) is also acceptable; the carousel will contain the image without cropping.
