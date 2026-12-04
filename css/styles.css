@@ -79,8 +79,8 @@ p { max-width: 62ch; }
 }
 
 /* ---------- Hero ---------- */
-.hero { --hero-name: clamp(3.75rem, 1.5rem + 11vw, 10rem); padding-block: clamp(2.5rem, 7vw, 5rem) var(--s5); }
-.hero-grid { display: flex; align-items: center; justify-content: flex-start; gap: 2.5rem; }
+.hero { --hero-name: clamp(3.75rem, 1.5rem + 11vw, 10rem); height: 800px; display: flex; align-items: center; padding-block: 0; }
+.hero-grid { display: flex; align-items: center; justify-content: flex-start; gap: 2.5rem; width: 100%; }
 .hero-copy { flex: 0 1 auto; min-width: 0; }
 .hero h1 { display: grid; justify-items: start; font-size: var(--hero-name); line-height: .8; letter-spacing: -.024em; }
 /* Padding plus equal negative margins give italic overhang and descenders (p, j) room inside the reveal mask. */
@@ -111,6 +111,7 @@ p { max-width: 62ch; }
 
 /* When two columns no longer fit comfortably, the artwork stacks below the text. */
 @media (max-width: 55.99rem) {
+  .hero { height: auto; padding-block: clamp(2.5rem, 7vw, 5rem) var(--s5); }
   .hero-grid { flex-direction: column; align-items: flex-start; gap: var(--s4); }
   .venn { --c: min(16rem, calc((100vw - 2 * var(--gutter)) / 1.5)); }
 }
