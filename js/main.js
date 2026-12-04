@@ -38,13 +38,14 @@
     link.addEventListener("mouseleave", off); link.addEventListener("blur", off);
   });
 
-  /* ---- Hero mark follows the pointer very slightly (fine pointers only) ---- */
-  if (mark && !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  /* ---- Hero circles follow the pointer very slightly (fine pointers only); labels stay put ---- */
+  const orbs = mark && mark.querySelector(".orbs");
+  if (orbs && !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const hero = document.querySelector(".hero");
     hero.addEventListener("pointermove", (e) => {
       const r = hero.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      mark.style.translate = `${x * -16}px ${y * -16}px`;
+      orbs.style.translate = `${x * -12}px ${y * -12}px`;
     });
   }
 
