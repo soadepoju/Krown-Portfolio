@@ -306,3 +306,36 @@ th { font-weight: 500; color: var(--muted); font-size: .9rem; }
 figcaption strong { display: block; color: var(--fg); font-weight: 500; }
 /* Every content section shares one explicit container: max 78rem (1248px) with the responsive side gutters. */
 section.wrap, #content { box-sizing: border-box; width: min(100% - 2 * var(--gutter), var(--max)); max-width: var(--max); margin-inline: auto; }
+
+/* Assistask case-study imagery: preserve complete UI composites without cropping. */
+.case .shot { overflow: hidden; }
+.case .shot.case-image, .case .shot img, .case .shot .case-image { display: block; }
+.case .shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.case .shot--hero { aspect-ratio: 16 / 9; padding: clamp(.5rem, 2vw, 1.25rem); background: var(--tint); }
+.case .shot--persona { aspect-ratio: 16 / 10; padding: clamp(.5rem, 2vw, 1.25rem); background: var(--tint); }
+.case .tour__stage .shot { height: 100%; aspect-ratio: auto; padding: .5rem; }
+.case .step-shot { aspect-ratio: 16 / 10; padding: clamp(.5rem, 2vw, 1.25rem); background: var(--tint); }
+
+/* Project gallery: scroll-snap carousel with touch, pointer and keyboard support. */
+.project-gallery { padding-block: var(--s5); }
+.gallery-heading { display:flex; justify-content:space-between; align-items:end; gap:var(--s4); margin-bottom:var(--s3); }
+.gallery-heading h2 { font-size:var(--step-h2); }
+.gallery-intro { max-width:34ch; color:var(--muted); }
+.gallery-carousel { min-width:0; }
+.gallery-track { display:flex; gap:var(--s2); overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; border-radius:var(--radius, 1rem); }
+.gallery-track::-webkit-scrollbar { display:none; }
+.gallery-slide { flex:0 0 100%; min-width:0; scroll-snap-align:center; }
+.gallery-slide img { display:block; width:100%; aspect-ratio:16/10; object-fit:contain; background:var(--tint); border-radius:var(--radius, 1rem); }
+.gallery-placeholder { min-height:clamp(15rem, 42vw, 38rem); aspect-ratio:16/10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.65rem; padding:2rem; text-align:center; background:var(--tint); border:1px dashed var(--rule); border-radius:var(--radius, 1rem); color:var(--muted); }
+.gallery-placeholder span { color:var(--fg); font-family:var(--serif); font-size:clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.gallery-placeholder code { font-size:.8rem; overflow-wrap:anywhere; }
+.gallery-controls { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:var(--s2); }
+.gallery-actions { display:flex; align-items:center; gap:.5rem; }
+.gallery-actions button { min-width:2.75rem; min-height:2.75rem; padding:.5rem .8rem; border:1px solid var(--rule); border-radius:99px; background:transparent; color:var(--fg); font:inherit; cursor:pointer; }
+.gallery-actions button:hover, .gallery-actions button:focus-visible { background:var(--fg); color:var(--bg); }
+.gallery-dots { display:flex; gap:.45rem; align-items:center; }
+.gallery-dot { width:.55rem; height:.55rem; padding:0; border:0; border-radius:50%; background:var(--rule); cursor:pointer; }
+.gallery-dot[aria-current="true"] { width:1.5rem; border-radius:99px; background:var(--accent-text); }
+.gallery-carousel:focus-visible, .gallery-actions button:focus-visible, .gallery-dot:focus-visible { outline:2px solid var(--accent-text); outline-offset:3px; }
+@media (max-width: 40rem) { .gallery-heading { display:block; } .gallery-intro { margin-top:var(--s1); } .gallery-controls { align-items:center; } .gallery-actions button { min-width:2.5rem; min-height:2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .gallery-track { scroll-behavior:auto; } }
