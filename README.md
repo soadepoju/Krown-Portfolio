@@ -4,9 +4,9 @@ Static site: HTML, CSS and vanilla JavaScript. No build step, no paid services.
 
 ## 1. Replace placeholders (search for these)
 - `YOUR-DOMAIN.netlify.app` in `index.html`, `projects/*.html`, `sitemap.xml`, `robots.txt`
-- Anything in `[square brackets]`: Testimonials on the homepage, and the portrait placeholder in About
+- Testimonials are final; swap the portrait in `assets/images/portrait/` if you change it
 - Case study screens: save images as WebP in `assets/images/<project>/` (for example `assets/images/candydaddy/inventory.webp`). Until then the pages show labelled placeholders.
-- ProjectBist is marked "Coming soon" on the homepage and has no page yet
+
 - Portrait and project visuals: save as WebP or AVIF, add `width`, `height`, `alt` and `loading="lazy"`
 
 ## 2. Store the code on GitHub

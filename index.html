@@ -14,7 +14,6 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='11' r='8' fill='%23E8421C'/%3E%3Ccircle cx='11' cy='20' r='8' fill='%2314130F' fill-opacity='.85'/%3E%3Ccircle cx='21' cy='20' r='8' fill='%23CBD3C1' fill-opacity='.85'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Samuel Adepoju","jobTitle":"Product Designer, Product Manager and Strategist","url":"https://YOUR-DOMAIN.netlify.app/","knowsAbout":["Product design","Product management","Product strategy","UX design","Content creation"],"address":{"@type":"PostalAddress","addressLocality":"Lagos","addressCountry":"NG"},"sameAs":["https://www.linkedin.com/in/soadepoju1","https://www.instagram.com/creativekrown/","https://www.x.com/creativekrown/"]}</script>
@@ -66,7 +65,7 @@
 
   <section class="section wrap" id="about" aria-labelledby="about-t" style="padding-top:var(--s5)">
     <div class="split">
-      <div><h2 id="about-t">About</h2><div class="portrait" role="img" aria-label="Portrait placeholder">Portrait photo goes here (portrait, 4:5)</div></div>
+      <div><h2 id="about-t">About</h2><div class="portrait"><picture><source media="(min-width: 48rem)" srcset="assets/images/portrait/portrait-3x4-420.webp 420w, assets/images/portrait/portrait-3x4-840.webp 840w" sizes="26rem"><img src="assets/images/portrait/portrait-4x5-360.webp" srcset="assets/images/portrait/portrait-4x5-360.webp 360w, assets/images/portrait/portrait-4x5-720.webp 720w" sizes="(max-width: 48rem) 90vw, 26rem" width="720" height="900" alt="Portrait of Samuel Adepoju, smiling with arms crossed" loading="lazy" decoding="async"></picture></div></div>
       <div class="stack">
         <p class="lede">I work at the intersection of people, business and technology, turning complex problems into useful products.</p>
         <p>I'm a Product Designer and Product Manager with a passion for understanding problems, connecting ideas and building meaningful digital experiences. My journey began in product design, where I became fascinated by how people interact with technology. Over time, that curiosity took me beyond interfaces into product strategy and management, exploring not just how products work, but why they should exist.</p>
@@ -87,7 +86,7 @@
     <div class="filters" role="group" aria-label="Filter projects by type"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="design" aria-pressed="false">Design</button><button type="button" data-f="sm" aria-pressed="false">Strategy &amp; Management</button></div>
     <ul class="index">
         <li data-roles="sm"><a class="row" href="projects/candydaddy.html"><h3>CandyDaddy</h3><span class="hook">When Shopify stopped fitting, I designed the platform that did.</span><span class="roles"><span class="tag">Strategy &amp; Management</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li data-roles="design"><div class="row soon"><h3>ProjectBist</h3><span class="cat">EdTech</span><span class="roles"><span class="tag">Design</span></span><span class="tag">Coming soon</span></div></li>
+        <li data-roles="design"><a class="row" href="projects/projectbist.html"><h3>ProjectBist</h3><span class="hook">Bridging the trust and discovery gap in research through a connected collaboration marketplace.</span><span class="roles"><span class="tag">Design</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li data-roles="sm"><a class="row" href="projects/adekem-finance.html"><h3>Adekem Finance</h3><span class="hook">Transforming a traditional lending operation into a connected digital finance platform.</span><span class="roles"><span class="tag">Strategy &amp; Management</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li data-roles="design"><a class="row" href="projects/assistask.html"><h3>Assistask</h3><span class="hook">An assistant for the work behind the content.</span><span class="roles"><span class="tag">Design</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li data-roles="sm"><a class="row" href="projects/taxbuddy.html"><h3>Taxbuddy</h3><span class="hook">Tax that shows its working.</span><span class="roles"><span class="tag">Strategy &amp; Management</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
@@ -156,8 +155,9 @@
   <section class="section wrap" id="testimonials" aria-labelledby="test-t" style="padding-top:0">
     <h2 id="test-t">Kind words</h2>
     <div class="quotes">
-      <figure><blockquote>[Placeholder testimonial. Replace with a real quote from a colleague, client or founder.]</blockquote><figcaption>[Name], [Role], [Company]</figcaption></figure>
-      <figure><blockquote>[Placeholder testimonial. Ask for something specific about how you worked together.]</blockquote><figcaption>[Name], [Role], [Company]</figcaption></figure>
+      <figure class="q-lead"><blockquote>Samuel combines strong product thinking with an understanding of business needs. His contributions to our design processes and seller experience helped improve engagement and drive product growth.</blockquote><figcaption><strong>Yinka Alalade</strong>Team Lead, Umetech</figcaption></figure>
+      <figure><blockquote>Samuel brought clarity and structure to ProjectBist, translating user research into practical designs and helping us move towards our MVP with confidence.</blockquote><figcaption><strong>Jamiu</strong>Co-founder, ProjectBist</figcaption></figure>
+      <figure><blockquote>Samuel understands how to translate product ideas into clear, implementable designs. His attention to user flows and collaboration made working with engineering much smoother.</blockquote><figcaption><strong>Teslas</strong>Software Developer, Umetech</figcaption></figure>
     </div>
   </section>
 
