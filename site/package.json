@@ -1,0 +1,7 @@
+{
+  "name": "samuel-adepoju-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/generate-gallery-manifest.js"
+  }
+}
