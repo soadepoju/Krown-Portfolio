@@ -190,4 +190,17 @@
       });
   }
 
+
+  // ProjectBist opens with a short read-only and privacy notice.
+  const privacyDialog = document.querySelector('#projectbist-privacy-dialog');
+  if (privacyDialog) {
+    const closePrivacyDialog = privacyDialog.querySelector('[data-privacy-dialog-close]');
+    closePrivacyDialog?.addEventListener('click', () => privacyDialog.close());
+    if (typeof privacyDialog.showModal === 'function') {
+      privacyDialog.showModal();
+    } else {
+      privacyDialog.setAttribute('open', '');
+    }
+  }
+
 })();

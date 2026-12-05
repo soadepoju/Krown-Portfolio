@@ -1,64 +1,69 @@
 # Samuel Adepoju portfolio
 
-Static site built with HTML, CSS and vanilla JavaScript. No build step or framework is required.
+Static portfolio website built with HTML, CSS and vanilla JavaScript. A small Node.js build script generates the project gallery manifest before deployment.
 
 ## 1. Domain and SEO
-The canonical domain is `https://samueloa.vercel.app/`. The canonical URL, social sharing URLs, structured data, `robots.txt` and `sitemap.xml` are configured for this domain.
+The canonical domain is `https://samueloa.vercel.app/`. Canonical URLs, social sharing metadata, structured data, `robots.txt` and `sitemap.xml` are configured for this domain.
 
-If the domain changes in future, update those references in `index.html`, `projects/*.html`, `robots.txt` and `sitemap.xml`.
+If the domain changes, update the references in `index.html`, `projects/*.html`, `robots.txt` and `sitemap.xml`.
 
 ## 2. Work locally
-1. Open this folder in Visual Studio Code.
-2. Open `index.html`.
-3. Use the Live Server extension to preview the site locally.
-4. Edit the HTML, CSS or JavaScript and save to see your changes.
+1. Open this project folder in your editor.
+2. Run `npm run build` from this folder to generate the gallery manifest.
+3. Open `index.html` with a local web server to preview the site. The gallery manifest is fetched by the project pages, so use a local server rather than opening the HTML as a `file://` URL.
+4. Resize the browser or use device mode to test desktop, tablet and mobile layouts.
 
-## 3. Push updates to the existing GitHub repository
-From the project folder, use VS Code Source Control or run:
-
-```bash
-git add .
-git commit -m "Describe your website update"
-git push
-```
-
-Review staged files before committing. Do not commit private credentials or local-only files.
+## 3. Push updates to GitHub
+Add the updated files and image assets to the existing repository, commit and push them to the production branch. Review the files before committing. Do not commit private credentials or local-only files.
 
 ## 4. Deploy with Vercel
-The live site is hosted on Vercel and should be connected to the GitHub repository.
+The site is designed to be deployed from the repository root, where `index.html`, `package.json` and `vercel.json` are located.
 
-For this static HTML site:
-- Framework preset: Other
-- Build command: leave blank
-- Output directory: `.` (the project folder containing `index.html`)
-- Install command: leave blank
+Use these Vercel settings:
+- Root Directory: `./`
+- Framework Preset: Other
+- Build Command: `npm run build`
+- Output Directory: `.`
+- Install Command: leave blank or use the default
 
-If the GitHub repository contains this project inside a `site` subfolder, set Vercel's Root Directory to `site`. If the contents of this folder are at the repository root, leave Root Directory set to `./`.
+The build command runs `scripts/generate-gallery-manifest.js` and writes `assets/images/gallery-manifest.json`. The generated manifest is then used by the project pages to populate their galleries. A push to the connected production branch triggers a new deployment.
 
-Once the repository is connected, pushing a commit to the production branch triggers a Vercel deployment automatically.
+If you choose to keep the website inside a subfolder in GitHub instead, set Vercel's Root Directory to that subfolder. The `package.json`, `vercel.json`, `index.html`, `assets`, `projects`, `css`, `js` and `scripts` folders must all be inside the selected Root Directory.
 
-## 5. Test before sharing
-- Resize the browser or use device mode: 360px, 768px and 1280px.
-- Tab through the page with the keyboard; test the theme toggle and mobile menu.
-- Open every project link.
-- Run Lighthouse in Chrome DevTools.
-
-
-## Project gallery images
-Each case study now has a responsive Gallery carousel immediately before “What I’d carry forward”. The carousel supports automatic playback, pause/play, previous/next controls, dot navigation, horizontal touch swiping/scrolling and keyboard arrow keys. It pauses while hovered, focused or outside the viewport, and respects reduced-motion preferences.
+## 5. Project gallery images
+Each case study has a responsive Gallery carousel immediately before “What I’d carry forward”. It supports automatic playback, pause/play, previous/next controls, slide indicators, touch swiping and keyboard arrow keys. It pauses while hovered, focused or outside the viewport, and respects reduced-motion preferences.
 
 ### Image naming and location
-Add gallery images directly to the matching folder under `assets/images/`. Use this pattern and continue numbering for as many images as you need: `PROJECTSLUG-gallery-01.webp`, `PROJECTSLUG-gallery-02.webp`, and so on. The project folders are `adekem-finance`, `assistask`, `candydaddy`, `instascript`, `projectbist`, and `taxbuddy`. For example: `assets/images/assistask/assistask-gallery-01.webp`.
+Add gallery images directly to the matching folder under `assets/images/`:
 
-**No HTML edits or image sending are required.** The build script automatically scans all six folders, finds every correctly named gallery image (WebP, PNG, JPG/JPEG or AVIF), sorts them by number and generates `assets/images/gallery-manifest.json`. Vercel runs this script automatically on each deployment through `vercel.json`. For a local preview, run `npm run build` from the `site` folder before opening the site with Live Server. In Vercel, the project Root Directory should point to `site` (if your repository keeps the website inside that folder); the configured build command then runs automatically on every deployment. Add the new image files to GitHub and push; Vercel will rebuild the manifest and the carousel will display all images found. Keep numbering sequential and use two-digit numbers (`01`, `02`, ...).
+- `assets/images/adekem-finance/adekem-finance-gallery-01.webp`
+- `assets/images/assistask/assistask-gallery-01.webp`
+- `assets/images/candydaddy/candydaddy-gallery-01.webp`
+- `assets/images/instascript/instascript-gallery-01.webp`
+- `assets/images/projectbist/projectbist-gallery-01.webp`
+- `assets/images/taxbuddy/taxbuddy-gallery-01.webp`
+
+Continue numbering sequentially (`02`, `03`, and so on). There is no five-image limit. Supported formats are WebP, PNG, JPG/JPEG and AVIF. Keep the files directly inside the project folder, not in a nested subfolder.
+
+No HTML edits are needed for gallery images. On each Vercel deployment, the build script scans all six project folders, sorts matching images numerically and regenerates `assets/images/gallery-manifest.json`. Add the image files to GitHub and push; the next successful Vercel build will include them in the gallery.
 
 ### Recommended image dimensions
-Use landscape images at **1920 × 1200 px (16:10)** for consistent display across desktop and mobile. A minimum of **1600 × 1000 px** is acceptable. Keep important UI and text away from the outer 5% edges. Use WebP where possible; aim for roughly 300–700 KB per image without visible artefacts. For very wide desktop website screenshots, 1920 × 1080 px (16:9) is also acceptable; the carousel will contain the image without cropping.
+Use landscape images at **1920 × 1200 px (16:10)**. A minimum of **1600 × 1000 px** is recommended. Keep important interface details away from the outer 5% edges. Use WebP where possible and aim for roughly 300–700 KB per image without visible artefacts. Wider 16:9 screenshots are also acceptable. The gallery contains the full image without cropping.
 
+## 6. Project hero and product-tour images
+Hero and product-tour images are referenced directly in each project's HTML. These are separate from gallery images. Their paths and filenames must match exactly, including lowercase spelling.
 
-## Project screen images (important)
-The product-tour and hero images on each case study page are referenced directly in that page's HTML, for example `assets/images/taxbuddy/taxbuddy-hero.webp`. Adding a file to the folder is not enough on its own: the page must contain an `<img>` pointing at it. Taxbuddy, InstaScript and Assistask are done. CandyDaddy, Adekem Finance and ProjectBist still show labelled placeholders until their images are added.
+The current package includes:
+- **Adekem Finance:** hero and all seven product-tour images integrated.
+- **Assistask:** hero, persona and product-tour images integrated.
+- **CandyDaddy:** hero and all five product-tour images integrated.
+- **InstaScript:** hero and product-tour images integrated.
+- **Taxbuddy:** hero and product-tour images integrated.
+- **ProjectBist:** project visuals are intentionally withheld. The case study displays a read-only privacy notice and explanatory visual placeholders instead.
 
-Use lowercase file names in the pattern `PROJECT-SLOT.webp` (for example `candydaddy-inventory.webp`). Vercel runs on Linux, so `Taxbuddy-Home.webp` and `taxbuddy-home.webp` are different files.
-
-Gallery images are the exception: they are picked up automatically (see above) and need no HTML edit.
+## 7. Final checks
+- Open every project link from the homepage.
+- Confirm that each project's hero and product-tour images load.
+- Confirm the Gallery appears for projects with gallery images and stays hidden for projects without any.
+- Test the carousel on mobile and desktop.
+- Tab through the site and check keyboard navigation, the theme toggle and mobile menu.
