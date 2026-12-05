@@ -8,8 +8,9 @@
 @font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 :root {
+  --hue: 28;
   --bg: #F5F2EB; --fg: #14130F; --muted: #655F54; --rule: rgba(20,19,15,.2);
-  --accent: #E8421C; --accent-text: #BF2F0C; --tint: #E9E5DA; --sage: #CBD3C1;
+  --accent: hsl(var(--hue) 81% 51%); --accent-text: hsl(var(--hue) 88% 40%); --tint: #E9E5DA; --sage: #CBD3C1;
   --inv-bg: #14130F; --inv-fg: #F5F2EB; --inv-muted: #A8A395;
   --blend: multiply;
 
@@ -28,7 +29,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #14130F; --fg: #F1EEE6; --muted: #A8A395; --rule: rgba(241,238,230,.22);
-  --accent: #F0502A; --accent-text: #FF7A55; --tint: #1F1E19; --sage: #4A5C45;
+  --accent: hsl(var(--hue) 87% 55%); --accent-text: hsl(var(--hue) 100% 67%); --tint: #1F1E19; --sage: #4A5C45;
   --inv-bg: #F1EEE6; --inv-fg: #14130F; --inv-muted: #5C574C;
   --blend: screen;
 }
@@ -80,20 +81,20 @@ p { max-width: 62ch; }
 
 /* ---------- Hero ---------- */
 .hero { --hero-name: clamp(3.75rem, 1.5rem + 11vw, 10rem); height: 800px; display: flex; align-items: center; padding-block: 0; }
-.hero-grid { display: flex; align-items: center; justify-content: flex-start; gap: 2.5rem; width: 100%; }
-.hero-copy { flex: 0 1 auto; min-width: 0; }
+.hero-grid { display: flex; align-items: center; justify-content: flex-start; gap: 60px; width: 100%; }
+.hero-copy { flex: 0 0 500px; width: 500px; min-width: 0; }
 .hero h1 { display: grid; justify-items: start; font-size: var(--hero-name); line-height: .8; letter-spacing: -.024em; }
 /* Padding plus equal negative margins give italic overhang and descenders (p, j) room inside the reveal mask. */
 .hero h1 span { display: block; overflow: hidden; padding: .3em .14em .46em; margin: -.3em -.14em -.46em; }
 .hero h1 span > i { display: block; font-style: normal; animation: rise 1.1s var(--ease) both; }
 .hero h1 span:nth-child(2) > i { animation-delay: .12s; font-style: italic; }
 @keyframes rise { from { transform: translateY(180%); } to { transform: none; } }
-.hero-bio { margin-top: 2rem; max-width: 27.5rem; font-size: 1.25rem; line-height: 1.2; }
+.hero-bio { margin-top: 2rem; max-width: 100%; font-size: 1.25rem; line-height: 1.2; }
 .hero .actions { margin-top: 1.25rem; gap: 1rem; }
 .hero .btn { height: 2.5rem; padding: 0 1rem; font-size: 1rem; font-weight: 600; line-height: 1; }
 
 /* Three overlapping circles. Every size is a fraction of --c (the circle diameter), so the whole group scales together. */
-.venn { --c: clamp(12.5rem, 20vw, 18rem); position: relative; flex: none; width: calc(var(--c) * 1.5); height: calc(var(--c) * 1.4375); }
+.venn { --c: calc(clamp(15.625rem, 25vw, 22.5rem)); position: relative; flex: none; width: calc(var(--c) * 1.5); height: calc(var(--c) * 1.4375); }
 .orbs { position: absolute; inset: 0; isolation: isolate; transition: translate .5s var(--ease); pointer-events: none; }
 .orb { position: absolute; width: var(--c); height: var(--c); border-radius: 50%; transition: opacity .4s var(--ease), transform .6s var(--ease); }
 .o-design { left: calc(var(--c) * .25); top: 0; background: var(--accent); z-index: 1; }
@@ -110,10 +111,11 @@ p { max-width: 62ch; }
 .l-story { left: calc(var(--c) * 1.177); top: calc(var(--c) * .934); color: var(--bg); }
 
 /* When two columns no longer fit comfortably, the artwork stacks below the text. */
-@media (max-width: 55.99rem) {
+@media (max-width: 64.25rem) {
   .hero { height: auto; padding-block: clamp(2.5rem, 7vw, 5rem) var(--s5); }
   .hero-grid { flex-direction: column; align-items: flex-start; gap: var(--s4); }
-  .venn { --c: min(16rem, calc((100vw - 2 * var(--gutter)) / 1.5)); }
+  .hero-copy { flex: 0 1 auto; width: min(100%, 500px); }
+  .venn { --c: min(20rem, calc((100vw - 2 * var(--gutter)) / 1.5)); }
 }
 
 .btn { display: inline-flex; align-items: center; gap: .6rem; font: 500 1rem/1 var(--sans); padding: 1rem 1.5rem; border: 1px solid var(--fg); border-radius: 2px; background: var(--fg); color: var(--bg); text-decoration: none; cursor: pointer; transition: background-color .25s, color .25s, transform .25s var(--ease); }
