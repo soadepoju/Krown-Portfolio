@@ -54,3 +54,11 @@ Add gallery images directly to the matching folder under `assets/images/`. Use t
 
 ### Recommended image dimensions
 Use landscape images at **1920 × 1200 px (16:10)** for consistent display across desktop and mobile. A minimum of **1600 × 1000 px** is acceptable. Keep important UI and text away from the outer 5% edges. Use WebP where possible; aim for roughly 300–700 KB per image without visible artefacts. For very wide desktop website screenshots, 1920 × 1080 px (16:9) is also acceptable; the carousel will contain the image without cropping.
+
+
+## Project screen images (important)
+The product-tour and hero images on each case study page are referenced directly in that page's HTML, for example `assets/images/taxbuddy/taxbuddy-hero.webp`. Adding a file to the folder is not enough on its own: the page must contain an `<img>` pointing at it. Taxbuddy, InstaScript and Assistask are done. CandyDaddy, Adekem Finance and ProjectBist still show labelled placeholders until their images are added.
+
+Use lowercase file names in the pattern `PROJECT-SLOT.webp` (for example `candydaddy-inventory.webp`). Vercel runs on Linux, so `Taxbuddy-Home.webp` and `taxbuddy-home.webp` are different files.
+
+Gallery images are the exception: they are picked up automatically (see above) and need no HTML edit.

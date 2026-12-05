@@ -313,7 +313,7 @@ section.wrap, #content { box-sizing: border-box; width: min(100% - 2 * var(--gut
 .case .shot img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .case .shot--hero { aspect-ratio: 16 / 9; padding: clamp(.5rem, 2vw, 1.25rem); background: var(--tint); }
 .case .shot--persona { aspect-ratio: 16 / 10; padding: clamp(.5rem, 2vw, 1.25rem); background: var(--tint); }
-.case .tour__stage .shot { height: 100%; aspect-ratio: auto; padding: .5rem; }
+.case .tour__stage .shot { height: 100%; aspect-ratio: auto; padding: .5rem; background: var(--tint); }
 .case .step-shot { aspect-ratio: 16 / 10; padding: clamp(.5rem, 2vw, 1.25rem); background: var(--tint); }
 
 /* Project gallery: scroll-snap carousel with touch, pointer and keyboard support. */
